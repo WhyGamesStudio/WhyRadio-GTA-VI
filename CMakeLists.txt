@@ -1,0 +1,48 @@
+cmake_minimum_required(VERSION 3.22)
+project(WhyRadio VERSION 0.4.0 LANGUAGES C CXX)
+if(NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+    message(FATAL_ERROR "Use Visual Studio 2022 x64 with Windows SDK")
+endif()
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+set(CMAKE_CXX_STANDARD 20)
+add_compile_options(/utf-8)
+add_compile_definitions(NOMINMAX WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_WARNINGS)
+add_library(why_audio STATIC src/audio.c deps/minhook/src/buffer.c
+    deps/minhook/src/hook.c deps/minhook/src/trampoline.c deps/minhook/src/hde/hde64.c)
+target_include_directories(why_audio PUBLIC deps deps/minhook/include deps/vise src)
+target_link_libraries(why_audio PUBLIC ole32 shell32 user32 winmm)
+add_library(WhyRadio MODULE src/WhyRadio.cpp)
+target_link_libraries(WhyRadio PRIVATE why_audio)
+add_library(WhyRadioHost MODULE src/WhyRadioHost.cpp)
+set_target_properties(WhyRadio WhyRadioHost PROPERTIES PREFIX "" SUFFIX ".asi")
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(whytests tests/tests.cpp)
+    target_link_libraries(whytests PRIVATE why_audio)
+    add_test(NAME radio COMMAND whytests)
+    add_library(fake_vice MODULE tests/host.cpp)
+    add_library(fake_vise MODULE tests/host.cpp)
+    target_compile_definitions(fake_vice PRIVATE FAKE_VICE)
+    target_compile_definitions(fake_vise PRIVATE FAKE_VISE)
+    set_target_properties(fake_vice PROPERTIES OUTPUT_NAME ViceHook)
+    set_target_properties(fake_vise PROPERTIES OUTPUT_NAME vise_core)
+    add_executable(host_test tests/host.cpp)
+    set_target_properties(host_test fake_vice fake_vise PROPERTIES
+        LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/sim"
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/sim")
+    add_dependencies(host_test fake_vice fake_vise WhyRadioHost)
+    set(sim "$<TARGET_FILE_DIR:host_test>")
+    add_custom_command(TARGET host_test POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${sim}/mods" "${sim}/profiles" "${sim}/WhyRadioHost/plugins"
+        COMMAND ${CMAKE_COMMAND} -E touch "${sim}/profiles/1.0.2.1.json" "${sim}/profiles/natives.1.0.2.1.json"
+                "${sim}/WhyRadioHost/vise.ini" "${sim}/WhyRadioHost/plugins/WhyRadio.asi"
+        COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:WhyRadioHost>" "${sim}/mods/"
+        VERBATIM)
+    add_test(NAME host COMMAND host_test WORKING_DIRECTORY "${sim}")
+endif()
+install(TARGETS WhyRadio RUNTIME DESTINATION plugins LIBRARY DESTINATION plugins)
+install(TARGETS WhyRadioHost RUNTIME DESTINATION mods LIBRARY DESTINATION mods)
+install(FILES "$<TARGET_FILE:WhyRadio>" DESTINATION WhyRadioHost/plugins)
+install(FILES config/vise.ini DESTINATION WhyRadioHost)
+install(FILES README.md LICENSE THIRD_PARTY_NOTICES.txt DESTINATION .)
+install(FILES docs/banner.svg DESTINATION docs)

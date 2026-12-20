@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title">
+  <title id="title">WhyRadio — Custom stations for GTA VI</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".35">
+      <stop stop-color="#080f23"/><stop offset="1" stop-color="#2c1648"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fff393"/><stop offset=".43" stop-color="#ff9572"/><stop offset="1" stop-color="#fa388e"/>
+    </linearGradient>
+    <linearGradient id="wave">
+      <stop stop-color="#5aead8"/><stop offset=".5" stop-color="#a59bff"/><stop offset="1" stop-color="#ff63b4"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="885" cy="150" r="108"/></clipPath>
+    <path id="sound" d="M578 144v12 M587 129v42 M596 116v68 M605 108v84 M614 108v84 M623 114v72 M632 125v50 M641 136v28 M650 144v12 M659 143v14 M668 139v22 M677 128v44 M686 115v70 M695 106v88 M704 106v88 M713 118v64 M722 141v18 M731 117v66 M740 86v128 M749 62v176 M758 52v196 M767 58v184 M776 79v142 M785 109v82 M794 140v20 M803 127v46 M812 119v62 M821 126v48 M830 143v14 M839 126v48 M848 114v72 M857 117v66 M866 137v26 M875 116v68 M884 77v146 M893 43v214 M902 24v252 M911 26v248 M920 50v200 M929 89v122 M938 132v36 M947 117v66 M956 93v114 M965 87v126 M974 96v108 M983 115v70 M992 134v32 M1001 142v16 M1010 141v18 M1019 135v30 M1028 116v68 M1037 97v106 M1046 83v134 M1055 79v142 M1064 89v122 M1073 109v82 M1082 134v32 M1091 129v42 M1100 110v80 M1109 100v100 M1118 101v98 M1127 109v82 M1136 121v58 M1145 134v32 M1154 142v16 M1163 143v14 M1172 142v16"/>
+  </defs>
+  <rect width="1200" height="300" rx="22" fill="url(#bg)"/>
+  <g stroke="#ac90ff" fill="none" opacity=".18">
+    <circle cx="885" cy="150" r="135"/><circle cx="885" cy="150" r="164"/>
+    <circle cx="885" cy="150" r="204"/><circle cx="885" cy="150" r="254"/>
+  </g>
+  <g stroke-width="5" stroke-linecap="round">
+    <use xlink:href="#sound" stroke="url(#wave)"/>
+    <g clip-path="url(#disc)">
+      <rect x="775" y="40" width="220" height="220" fill="url(#sun)"/>
+      <use xlink:href="#sound" stroke="#201639"/>
+    </g>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif" font-weight="700">
+    <circle cx="76" cy="67" r="7" fill="#5aead8"/>
+    <text x="98" y="73" fill="#5aead8" font-size="18" letter-spacing="4">ON AIR  /  GTA VI</text>
+    <text x="64" y="176" font-size="96" letter-spacing="-4" fill="#ffffff">Why<tspan fill="#ff91a9">Radio</tspan></text>
+    <text x="70" y="232" font-size="28" font-weight="400" fill="#d8ddf8">Your music on the radio wheel</text>
+  </g>
+</svg>
